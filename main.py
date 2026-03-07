@@ -3,6 +3,7 @@ from livekit import agents, rtc
 from livekit.agents import AgentServer, AgentSession, Agent, room_io
 from livekit.plugins import noise_cancellation, silero, google
 from livekit.plugins.turn_detector.multilingual import MultilingualModel
+from livekit.plugins import cartesia
 from prompts import sytem_instruction,reply_instruction
 load_dotenv(".env")
 
@@ -22,7 +23,10 @@ async def my_agent(ctx: agents.JobContext):
     session = AgentSession(
         llm=google.LLM(model="gemini-2.5-flash-lite"),  # free model
         stt="deepgram/nova-3:multi",
-        tts="deepgram/aura-2",
+        tts=cartesia.TTS(
+        model="sonic-3",
+        voice="adf97b9d-905c-41de-9fe9-afb387116d06",
+   ),
         vad=silero.VAD.load(),
         turn_detection=MultilingualModel(),
     )

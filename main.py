@@ -3,16 +3,14 @@ from livekit import agents, rtc
 from livekit.agents import AgentServer, AgentSession, Agent, room_io
 from livekit.plugins import noise_cancellation, silero, google
 from livekit.plugins.turn_detector.multilingual import MultilingualModel
-
-load_dotenv(".env.local")
+from prompts import sytem_instruction,reply_instruction
+load_dotenv(".env")
 
 
 class Assistant(Agent):
     def __init__(self) -> None:
         super().__init__(
-            instructions="""You are a helpful voice AI assistant.
-            Respond concisely and clearly, without using emojis or complex formatting.
-            Be friendly and helpful.""",
+            instructions=sytem_instruction,
         )
 
 
@@ -22,15 +20,13 @@ server = AgentServer()
 @server.rtc_session(agent_name="gemini-agent")
 async def my_agent(ctx: agents.JobContext):
     session = AgentSession(
-        # Gemini as LLM (gemini-2.0-flash)
-        llm=google.LLM(model="gemini-2.0-flash"),
-        # Google STT
-        stt=google.STT(),
-        # Google TTS
-        tts=google.TTS(),
+        llm=google.LLM(model="gemini-2.0-flash-lite"),  # free model
+        stt="deepgram/nova-3:multi",
+        tts="deepgram/aura-2",
         vad=silero.VAD.load(),
         turn_detection=MultilingualModel(),
     )
+    
 
     await session.start(
         room=ctx.room,
@@ -43,7 +39,7 @@ async def my_agent(ctx: agents.JobContext):
     )
 
     await session.generate_reply(
-        instructions="Greet the user warmly and ask how you can help."
+        instructions=reply_instruction
     )
 
 

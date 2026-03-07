@@ -26,6 +26,7 @@ async def my_agent(ctx: agents.JobContext):
         tts=cartesia.TTS(
         model="sonic-3",
         voice="adf97b9d-905c-41de-9fe9-afb387116d06",
+        language="hi"
    ),
         vad=silero.VAD.load(),
         turn_detection=MultilingualModel(),

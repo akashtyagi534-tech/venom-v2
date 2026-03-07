@@ -1,3 +1,5 @@
+import os
+from pathlib import Path
 from dotenv import load_dotenv
 from livekit import agents, rtc
 from livekit.agents import AgentServer, AgentSession, Agent, room_io
@@ -7,7 +9,8 @@ from livekit.plugins import cartesia
 from prompts import sytem_instruction, reply_instruction
 from tools import ALL_TOOLS
 
-load_dotenv(".env")
+ENV_PATH = Path(__file__).parent / ".env"
+load_dotenv(ENV_PATH)
 
 
 class Assistant(Agent):

@@ -20,7 +20,7 @@ server = AgentServer()
 @server.rtc_session(agent_name="gemini-agent")
 async def my_agent(ctx: agents.JobContext):
     session = AgentSession(
-        llm=google.LLM(model="gemini-2.0-flash-lite"),  # free model
+        llm=google.LLM(model="gemini-2.5-flash-lite"),  # free model
         stt="deepgram/nova-3:multi",
         tts="deepgram/aura-2",
         vad=silero.VAD.load(),
